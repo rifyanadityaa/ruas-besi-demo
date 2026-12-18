@@ -14,15 +14,15 @@
 <meta property="og:description" content="Hitung berat besi beton, hollow, pipa, siku, CNP, dan plat dari ukuran. Rumus ditampilkan terbuka dan hasil bisa langsung ditambahkan ke daftar penawaran.">
 <meta property="og:url" content="https://ruas-besi-demo.netlify.app/kalkulator">
 <meta property="og:image" content="https://ruas-besi-demo.netlify.app/assets/img/og-image.png">
-<meta name="theme-color" content="#1d2125">
+<meta name="theme-color" content="#18213a">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=1">
-<script src="assets/js/data.js?v=1" defer></script>
-<script src="assets/js/main.js?v=1" defer></script>
-<script src="assets/js/kalkulator.js?v=1" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+<script src="assets/js/data.js?v=3" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/kalkulator.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Langsung ke konten</a>
@@ -30,7 +30,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="RUAS Besi dan Baja, ke beranda">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M12 10 H52 V17 H35.5 V47 H52 V54 H12 V47 H28.5 V17 H12 Z"/></svg></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M14 14 H50 V21 H36 V43 H50 V50 H14 V43 H28 V21 H14 Z"/></svg></span>
       <span class="brand-text"><span class="brand-name">RUAS</span><span class="brand-sub">Besi &amp; Baja &middot; Bekasi</span></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
@@ -78,13 +78,13 @@
     </form>
     <aside class="calc-result" aria-labelledby="res-title">
       <h2 id="res-title" class="result-title">Hasil</h2>
-      <div class="result-figure"><span class="mono" id="r-total">-</span><span class="result-unit">total berat</span></div>
+      <div class="result-figure"><span id="r-total">-</span><span class="result-unit">total berat</span></div>
       <dl class="result-list">
-        <div><dt>Berat per meter</dt><dd class="mono" id="r-kgm">-</dd></div>
-        <div><dt id="r-each-label">Berat per batang</dt><dd class="mono" id="r-each">-</dd></div>
+        <div><dt>Berat per meter</dt><dd id="r-kgm">-</dd></div>
+        <div><dt id="r-each-label">Berat per batang</dt><dd id="r-each">-</dd></div>
         <div><dt>Saran armada</dt><dd id="r-truck">-</dd></div>
       </dl>
-      <p class="formula mono" id="r-formula"></p>
+      <p class="formula" id="r-formula"></p>
       <p class="field-error" id="calc-error" role="alert" hidden></p>
       <button class="btn btn-primary btn-block" type="button" id="calc-add">Tambahkan ke daftar penawaran</button>
       <p class="hint">Berat teoritis memakai berat jenis baja 7,85 g/cm&sup3;. Siku dan WF dari pabrik sedikit lebih berat karena ada radius di sudut profil. Berat pabrikannya ada di tabel katalog.</p>
