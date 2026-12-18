@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   var R = window.RUAS;
   document.getElementById("zone-rows").innerHTML = R.zones.map(function (z) {
-    return "<tr><th scope=\"row\">" + R.escape(z.name) + "</th><td>" + R.escape(z.eta) + '</td><td class="num mono">' +
+    return "<tr><th scope=\"row\">" + R.escape(z.name) + "</th><td>" + R.escape(z.eta) + '</td><td class="num">' +
       (z.freeFromKg ? R.kg(z.freeFromKg) : "Dihitung di penawaran") + "</td></tr>";
   }).join("");
   var prev = 0;

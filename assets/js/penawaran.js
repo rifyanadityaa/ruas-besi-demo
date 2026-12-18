@@ -57,12 +57,12 @@ document.addEventListener("DOMContentLoaded", function () {
     waBtn.setAttribute("aria-disabled", String(!has));
     linesEl.innerHTML = !has ? "" : '<ol class="quote-lines">' + lines.map(function (l) {
       return '<li class="quote-line" data-key="' + R.escape(l.key) + '">' +
-        '<div class="ql-main"><span class="size mono">' + R.escape(l.size) + "</span>" +
+        '<div class="ql-main"><span class="size">' + R.escape(l.size) + "</span>" +
         '<span class="pname">' + R.escape(l.name) + (l.len ? " &middot; " + l.len : "") + (l.custom ? ' &middot; <em>dari kalkulator</em>' : "") + "</span></div>" +
         '<div class="ql-qty"><label class="visually-hidden" for="ql-' + R.escape(l.key) + '">Jumlah ' + R.escape(l.name + " " + l.size) + "</label>" +
         '<input class="qty-input" id="ql-' + R.escape(l.key) + '" type="number" inputmode="numeric" min="1" max="99999" value="' + l.qty + '">' +
         '<span class="unit">' + l.unit + "</span></div>" +
-        '<div class="ql-figs mono"><span>' + R.kg(l.kgEach * l.qty) + "</span><span>" + (l.priceEach ? R.rupiah(l.priceEach * l.qty) : "harga di penawaran") + "</span></div>" +
+        '<div class="ql-figs"><span>' + R.kg(l.kgEach * l.qty) + "</span><span>" + (l.priceEach ? R.rupiah(l.priceEach * l.qty) : "harga di penawaran") + "</span></div>" +
         '<button type="button" class="ql-remove" data-remove="' + R.escape(l.key) + '" aria-label="Hapus ' + R.escape(l.name + " " + l.size) + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>';
     }).join("") + "</ol>";

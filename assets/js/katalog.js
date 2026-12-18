@@ -9,6 +9,21 @@ document.addEventListener("DOMContentLoaded", function () {
   var emptyEl = document.getElementById("empty");
   var params = new URLSearchParams(location.search);
   var activeCat = R.catById(params.get("kategori")) ? params.get("kategori") : "";
+  var use = R.uses.filter(function (u) { return u.id === params.get("pakai"); })[0] || null;
+  if (params.get("q")) q.value = params.get("q");
+  var useNote = document.getElementById("use-note");
+  function showUse() {
+    useNote.hidden = !use;
+    if (use) useNote.innerHTML = 'Ukuran untuk <strong>' + R.escape(use.name) + '</strong> (' + R.escape(use.desc.toLowerCase()) + '). ' +
+      '<button type="button" class="text-button" id="use-clear">Tampilkan semua ukuran</button>';
+  }
+  useNote.addEventListener("click", function (e) {
+    if (e.target.id !== "use-clear") return;
+    use = null; showUse();
+    var url = new URL(location.href); url.searchParams.delete("pakai"); history.replaceState(null, "", url);
+    render(); q.focus();
+  });
+  showUse();
 
   // Tombol kategori
   var chips = [{ id: "", short: "Semua" }].concat(R.categories);
@@ -31,11 +46,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function row(p) {
     var kgm = R.kgPerM(p);
     return '<tr>' +
-      '<th scope="row" data-label="Ukuran"><span class="size mono">' + R.escape(p.size) + '</span><span class="pname">' + R.escape(p.name) + '</span></th>' +
+      '<th scope="row" data-label="Ukuran"><span class="size">' + R.escape(p.size) + '</span><span class="pname">' + R.escape(p.name) + '</span></th>' +
       '<td data-label="Panjang">' + R.lengthText(p) + '</td>' +
-      '<td class="num mono" data-label="Berat / ' + R.unitWord(p) + '">' + R.num(R.weightOf(p), 2) + ' kg' + (kgm ? '<span class="sub-val">' + R.num(kgm, 2) + ' kg/m</span>' : "") + '</td>' +
+      '<td class="num" data-label="Berat / ' + R.unitWord(p) + '">' + R.num(R.weightOf(p), 2) + ' kg' + (kgm ? '<span class="sub-val">' + R.num(kgm, 2) + ' kg/m</span>' : "") + '</td>' +
       '<td data-label="Stok"><span class="stock stock-' + p.stock + '">' + R.stockText[p.stock] + '</span></td>' +
-      '<td class="num mono price" data-label="Harga contoh">' + R.rupiah(R.priceOf(p)) + '<span class="sub-val">per ' + R.unitWord(p) + '</span></td>' +
+      '<td class="num price" data-label="Harga contoh">' + R.rupiah(R.priceOf(p)) + '<span class="sub-val">per ' + R.unitWord(p) + '</span></td>' +
       '<td class="add-cell" data-label="Jumlah">' +
         '<label class="visually-hidden" for="qty-' + p.id + '">Jumlah ' + R.escape(p.name + " " + p.size) + '</label>' +
         '<input class="qty-input" id="qty-' + p.id + '" type="number" inputmode="numeric" min="1" max="9999" value="1">' +
@@ -50,6 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var html = R.categories.filter(function (c) { return !activeCat || c.id === activeCat; }).map(function (c) {
       var items = R.products.filter(function (p) {
         if (p.cat !== c.id) return false;
+        if (use && use.products.indexOf(p.id) === -1) return false;
         if (onlyReady && p.stock !== "ready") return false;
         if (term && norm(p.name + p.size + c.name + c.short).indexOf(term) === -1) return false;
         return true;

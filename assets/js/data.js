@@ -29,6 +29,15 @@ window.RUAS = {
     { id: "mesh",   name: "Wiremesh",            short: "Wiremesh", profile: "mesh",    note: "Lembaran 2,1 x 5,4 m" }
   ],
 
+  // Pintu masuk "Mau bangun apa?": tiap pekerjaan menyaring katalog ke produk yang biasa dipakai.
+  uses: [
+    { id: "rumah",  name: "Rumah & ruko",          desc: "Kolom, balok, sloof, dan dak cor", products: ["bp08", "bp10", "bu10", "bu13", "bu16", "m8"] },
+    { id: "kanopi", name: "Kanopi, pagar & teralis", desc: "Rangka ringan dan tiang",          products: ["h3030", "h4040", "h4060", "p100", "p150", "l40"] },
+    { id: "atap",   name: "Rangka atap",           desc: "Gording, kuda-kuda baja",          products: ["c75", "c100", "c125", "c150", "l50"] },
+    { id: "gudang", name: "Gudang & mezanin",      desc: "Kolom, balok, dan lantai baja",    products: ["wf150", "wf200", "wf250", "unp100", "pl05", "pl08"] },
+    { id: "lantai", name: "Lantai kerja & jalan",  desc: "Rabat beton dan perkerasan",       products: ["m6", "m8", "m10", "bu13"] }
+  ],
+
   // Harga contoh per kg (fiktif, untuk ilustrasi). Harga per batang dihitung otomatis.
   pricePerKg: { beton: 12300, wf: 14200, cnp: 14600, siku: 13400, hollow: 15900, pipa: 14900, plat: 13800, mesh: 13100 },
 
