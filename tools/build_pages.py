@@ -6,7 +6,7 @@ Cara pakai (dari folder project):  python tools/build_pages.py .
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-ASSET_VERSION = "2"  # naikkan setelah mengubah file di assets/ agar browser memuat versi baru
+ASSET_VERSION = "3"  # naikkan setelah mengubah file di assets/ agar browser memuat versi baru
 SITE = "https://ruas-besi-demo.netlify.app"  # ganti bila memakai domain sendiri
 
 NAV = [
@@ -44,11 +44,11 @@ def page(file, title, desc, body, scripts=(), active=None, robots="index,follow"
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}/assets/img/og-image.png">
-<meta name="theme-color" content="#0d4f57">
+<meta name="theme-color" content="#18213a">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v={ASSET_VERSION}">
 {js}
 </head>
@@ -115,6 +115,7 @@ def page(file, title, desc, body, scripts=(), active=None, robots="index,follow"
 # ------------------------------------------------------------------ BERANDA
 home = '''
 <section class="hero">
+  <picture class="hero-bg" aria-hidden="true"><source media="(max-width: 720px)" srcset="assets/img/hero-besi-960.jpg"><img src="assets/img/hero-besi-1920.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1>Harga besi untuk satu proyek, <em>dalam satu pesan.</em></h1>
@@ -134,6 +135,17 @@ home = '''
       </div>
       <figcaption id="chat-cap">Ukuran, jumlah, berat, dan lokasi kirim lengkap. Admin tidak perlu bertanya ulang.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="perks" aria-label="Keunggulan">
+  <div class="wrap">
+    <ul class="perk-list">
+      <li><span class="perk-icon" data-icon="timbangan"></span><div><h3>Berat tertulis per batang</h3><p>Bisa Anda cocokkan dengan timbangan saat barang tiba.</p></div></li>
+      <li><span class="perk-icon" data-icon="label"></span><div><h3>Harga contoh tercantum</h3><p>Perkiraan biaya terlihat sebelum chat dengan sales.</p></div></li>
+      <li><span class="perk-icon" data-icon="potong"></span><div><h3>Eceran &amp; potong ukuran</h3><p>Mulai 1 batang. Potong sesuai kebutuhan proyek.</p></div></li>
+      <li><span class="perk-icon" data-icon="truk"></span><div><h3>Kirim H+1 area Bekasi</h3><p>Gratis ongkir mulai 1 ton untuk Bekasi &amp; Cikarang.</p></div></li>
+    </ul>
   </div>
 </section>
 

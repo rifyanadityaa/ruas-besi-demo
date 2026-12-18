@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var sizes = u.products.map(R.productById).filter(Boolean).slice(0, 4).map(function (p) {
       return '<span>' + R.escape(p.size.replace(/ mm$/, "").split(" (")[0]) + "</span>";
     }).join("");
-    return '<li><a href="katalog.html?pakai=' + u.id + '"><span class="use-name">' + R.escape(u.name) + '</span>' +
+    return '<li><a href="katalog.html?pakai=' + u.id + '"><span class="use-icon">' + R.icon(u.id) + '</span><span class="use-name">' + R.escape(u.name) + '</span>' +
       '<span class="use-desc">' + R.escape(u.desc) + '</span><span class="use-sizes">' + sizes + '</span>' +
       '<span class="use-go">' + u.products.length + ' ukuran<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>';
   }).join("");

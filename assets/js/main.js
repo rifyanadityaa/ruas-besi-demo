@@ -146,6 +146,22 @@
       ' fill="currentColor">' + (shapes[kind] || shapes.round) + "</svg>";
   };
 
+  // ---------- Ikon duotone (buatan sendiri): garis = warna teks, isian = aksen ----------
+  var icons = {
+    rumah: '<path class="fill" d="M10 30 L32 13 L54 30 V52 H10 Z"/><path d="M6 32 L32 11 L58 32"/><path d="M12 28 V53 H52 V28"/><path d="M26 53 V38 H38 V53"/><path d="M17 36 H22 M42 36 H47"/>',
+    kanopi: '<path class="fill" d="M8 22 L56 14 V22 L8 30 Z"/><path d="M8 22 L56 14 M8 30 L56 22 M8 22 V30 M56 14 V22"/><path d="M14 29 V54 M50 23 V54"/><path d="M8 54 H56"/><path d="M14 40 L26 28 M50 34 L40 24"/>',
+    atap: '<path class="fill" d="M8 44 L32 18 L56 44 Z"/><path d="M6 44 H58 L32 16 Z"/><path d="M32 16 V44 M19 44 L32 30 L45 44 M14 38 L32 30 L50 38"/><path d="M12 44 V54 M52 44 V54"/>',
+    gudang: '<path class="fill" d="M8 26 L32 12 L56 26 V54 H8 Z"/><path d="M6 27 L32 11 L58 27"/><path d="M10 25 V54 H54 V25"/><path d="M20 54 V34 H44 V54 M20 40 H44 M20 46 H44"/>',
+    lantai: '<path class="fill" d="M6 40 L26 28 H58 L38 40 Z"/><path d="M6 40 L26 28 H58 L38 40 Z M6 40 V46 H38 L58 34 V28 M38 40 V46"/><path d="M16 34 H48 M22 31 L12 37 M32 28 L22 40 M42 28 L32 40 M52 28 L42 34"/>',
+    timbangan: '<path class="fill" d="M14 46 H50 L46 54 H18 Z"/><path d="M32 12 V46 M20 46 H44 M14 54 H50"/><path d="M14 18 H50"/><path d="M14 18 L8 34 H20 Z M50 18 L44 34 H56 Z"/><circle cx="32" cy="12" r="3"/>',
+    label: '<path class="fill" d="M10 10 H32 L54 32 L32 54 L10 32 Z"/><path d="M8 8 H33 L56 31 V33 L33 56 H31 L8 33 Z"/><circle cx="21" cy="21" r="4"/><path d="M26 38 L38 26"/>',
+    potong: '<rect class="fill" x="8" y="26" width="48" height="12" rx="2"/><rect x="8" y="26" width="48" height="12" rx="2"/><path d="M32 18 V46" stroke-dasharray="3 3"/><path d="M24 10 L32 18 L40 10"/><path d="M14 30 V34 M50 30 V34"/>',
+    truk: '<path class="fill" d="M6 18 H38 V44 H6 Z"/><path d="M6 18 H38 V44 H6 Z M38 26 H50 L58 36 V44 H38"/><circle cx="18" cy="47" r="5"/><circle cx="48" cy="47" r="5"/><path d="M12 24 H30 M12 30 H26"/>'
+  };
+  R.icon = function (name, cls) {
+    return '<svg class="duo ' + (cls || "") + '" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' + (icons[name] || "") + "</svg>";
+  };
+
   R.waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>';
 
   // Notifikasi singkat (live region)
@@ -181,6 +197,7 @@
     document.querySelectorAll("[data-profile]").forEach(function (el) {
       el.innerHTML = R.profileSvg(el.getAttribute("data-profile"), el.getAttribute("data-label"));
     });
+    document.querySelectorAll("[data-icon]").forEach(function (el) { el.innerHTML = R.icon(el.getAttribute("data-icon")); });
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
     R.cart.updateBadge();
     // Sinkron antar tab
