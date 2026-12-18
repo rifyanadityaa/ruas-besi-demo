@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ruas-besi-demo.netlify.app/sitemap.xml

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area Kirim, Ongkir & Kontak | RUAS Besi & Baja</title>
+<meta name="description" content="Area pengiriman besi dari gudang Bekasi ke Jabodetabek dan Karawang, batas gratis ongkir, armada, kontak sales, dan FAQ.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ruas-besi-demo.netlify.app/kontak">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="RUAS Besi &amp; Baja">
+<meta property="og:title" content="Area Kirim, Ongkir & Kontak | RUAS Besi & Baja">
+<meta property="og:description" content="Area pengiriman besi dari gudang Bekasi ke Jabodetabek dan Karawang, batas gratis ongkir, armada, kontak sales, dan FAQ.">
+<meta property="og:url" content="https://ruas-besi-demo.netlify.app/kontak">
+<meta property="og:image" content="https://ruas-besi-demo.netlify.app/assets/img/og-image.png">
+<meta name="theme-color" content="#1d2125">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script src="assets/js/data.js?v=1" defer></script>
+<script src="assets/js/main.js?v=1" defer></script>
+<script src="assets/js/kontak.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-bar"><div class="wrap"><strong>Website demo portfolio.</strong> Perusahaan, stok, dan harga adalah data fiktif.</div></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="RUAS Besi dan Baja, ke beranda">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M12 10 H52 V17 H35.5 V47 H52 V54 H12 V47 H28.5 V17 H12 Z"/></svg></span>
+      <span class="brand-text"><span class="brand-name">RUAS</span><span class="brand-sub">Besi &amp; Baja &middot; Bekasi</span></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html">Katalog & Harga</a></li>
+        <li><a href="kalkulator.html">Kalkulator Berat</a></li>
+        <li><a href="kontak.html" aria-current="page">Area Kirim & Kontak</a></li>
+      </ul>
+    </nav>
+    <a class="cart-link" href="penawaran.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span class="cart-label">Daftar<span class="cart-label-long"> Penawaran</span></span><span class="cart-count" data-cart-count hidden>0</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Area kirim &amp; kontak</h1>
+    <p class="lead">Dikirim dari gudang Bekasi. Ongkos kirim gratis bila total berat mencapai batas di tabel, selain itu dihitung di penawaran.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap split split-top">
+    <div>
+      <h2>Area kirim</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Area</th><th scope="col">Estimasi tiba</th><th scope="col" class="num">Gratis ongkir mulai</th></tr></thead>
+          <tbody id="zone-rows"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Armada</h3>
+      <ul class="plain-list" id="truck-list"></ul>
+      <p class="hint">Estimasi tiba dihitung dari penawaran disetujui dan pembayaran diterima sebelum pukul 12.00.</p>
+    </div>
+    <div>
+      <h2>Kontak</h2>
+      <dl class="contact-list">
+        <div><dt>WhatsApp sales</dt><dd><a href="#" data-wa="general" target="_blank" rel="noopener" data-config="phoneDisplay">+62</a></dd></div>
+        <div><dt>Email</dt><dd data-config="email"></dd></div>
+        <div><dt>Gudang</dt><dd data-config="warehouseAddress"></dd></div>
+        <div><dt>Jam operasional</dt><dd data-config="officeHours"></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap narrow">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <div class="faq">
+      <details><summary>Apakah harga di website sudah final?</summary><p>Belum. Harga di katalog adalah harga contoh per tanggal yang tertulis, belum termasuk PPN 11% dan ongkos kirim. Harga besi berubah mengikuti pabrik, jadi harga final ada di penawaran resmi yang berlaku 3 hari.</p></details>
+      <details><summary>Apakah berat besi sesuai standar?</summary><p>Katalog menampilkan berat teoritis per batang. Bila Anda ingin memastikan, timbang beberapa batang saat barang tiba dan bandingkan dengan angka di katalog atau kalkulator.</p></details>
+      <details><summary>Bisa beli eceran atau potong ukuran?</summary><p>Bisa. Pembelian minimal 1 batang. Potong ukuran dikenakan biaya potong, tulis kebutuhan Anda di kolom catatan.</p></details>
+      <details><summary>Bagaimana cara bayar?</summary><p>Transfer bank setelah penawaran disetujui. Untuk pelanggan proyek dengan PO, termin pembayaran bisa dibicarakan dengan sales.</p></details>
+      <details><summary>Bisa minta faktur pajak?</summary><p>Bisa. Sertakan NPWP perusahaan saat konfirmasi pesanan.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">RUAS <span>Besi &amp; Baja</span></p>
+      <p><span data-config="companyName">PT Ruas Logam Prima (fiktif)</span></p>
+      <p>Gudang: <span data-config="warehouseAddress"></span></p>
+      <p>Jam operasional: <span data-config="officeHours"></span></p>
+    </div>
+    <nav aria-label="Navigasi footer">
+      <ul class="footer-links">
+        <li><a href="katalog.html">Katalog &amp; harga</a></li>
+        <li><a href="kalkulator.html">Kalkulator berat besi</a></li>
+        <li><a href="penawaran.html">Daftar penawaran</a></li>
+        <li><a href="kontak.html">Area kirim &amp; FAQ</a></li>
+        <li><a href="kebijakan-privasi.html">Kebijakan privasi</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p>Telepon / WA: <span data-config="phoneDisplay"></span></p>
+      <p>Email: <span data-config="email"></span></p>
+      <p><a class="link-wa" href="#" data-wa="general" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>Chat sales via WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span data-year>2026</span> RUAS. Website demo portfolio, seluruh data fiktif.</span>
+    <span>Harga contoh belum termasuk PPN 11% dan ongkos kirim.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

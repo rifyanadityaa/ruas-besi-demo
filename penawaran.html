@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Penawaran | RUAS Besi & Baja</title>
+<meta name="description" content="Kirim daftar kebutuhan besi sekaligus, lengkap dengan total berat estimasi dan area kirim.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://ruas-besi-demo.netlify.app/penawaran">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="RUAS Besi &amp; Baja">
+<meta property="og:title" content="Daftar Penawaran | RUAS Besi & Baja">
+<meta property="og:description" content="Kirim daftar kebutuhan besi sekaligus, lengkap dengan total berat estimasi dan area kirim.">
+<meta property="og:url" content="https://ruas-besi-demo.netlify.app/penawaran">
+<meta property="og:image" content="https://ruas-besi-demo.netlify.app/assets/img/og-image.png">
+<meta name="theme-color" content="#1d2125">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script src="assets/js/data.js?v=1" defer></script>
+<script src="assets/js/main.js?v=1" defer></script>
+<script src="assets/js/penawaran.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-bar"><div class="wrap"><strong>Website demo portfolio.</strong> Perusahaan, stok, dan harga adalah data fiktif.</div></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="RUAS Besi dan Baja, ke beranda">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M12 10 H52 V17 H35.5 V47 H52 V54 H12 V47 H28.5 V17 H12 Z"/></svg></span>
+      <span class="brand-text"><span class="brand-name">RUAS</span><span class="brand-sub">Besi &amp; Baja &middot; Bekasi</span></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="katalog.html">Katalog & Harga</a></li>
+        <li><a href="kalkulator.html">Kalkulator Berat</a></li>
+        <li><a href="kontak.html">Area Kirim & Kontak</a></li>
+      </ul>
+    </nav>
+    <a class="cart-link" href="penawaran.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span class="cart-label">Daftar<span class="cart-label-long"> Penawaran</span></span><span class="cart-count" data-cart-count hidden>0</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Daftar penawaran</h1>
+    <p class="lead">Periksa jumlah, lalu kirim. Sales membalas dengan penawaran resmi, termasuk ongkos kirim dan PPN, di jam operasional.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap quote-grid">
+    <div class="quote-list">
+      <div id="quote-lines"></div>
+      <div class="quote-empty" id="quote-empty" hidden>
+        <p><strong>Daftar masih kosong.</strong> Tambahkan ukuran dari katalog atau dari kalkulator berat.</p>
+        <div class="actions"><a class="btn btn-primary" href="katalog.html">Buka katalog</a><a class="btn btn-ghost" href="kalkulator.html">Kalkulator berat</a></div>
+      </div>
+      <dl class="quote-totals" id="quote-totals" hidden>
+        <div><dt>Total berat estimasi</dt><dd class="mono" id="t-kg">-</dd></div>
+        <div><dt>Subtotal harga contoh</dt><dd class="mono" id="t-price">-</dd></div>
+        <div><dt>Saran armada</dt><dd id="t-truck">-</dd></div>
+        <div><dt>Ongkos kirim</dt><dd id="t-ship">Pilih area kirim</dd></div>
+      </dl>
+      <button type="button" class="text-button" id="quote-clear" hidden>Kosongkan daftar</button>
+    </div>
+
+    <form class="quote-form" id="quote-form" name="permintaan-penawaran" method="POST" action="terima-kasih.html" data-netlify="true" netlify-honeypot="website" novalidate>
+      <h2>Data pengiriman</h2>
+      <input type="hidden" name="form-name" value="permintaan-penawaran">
+      <input type="hidden" name="daftar_barang" id="q-items">
+      <input type="hidden" name="total_berat" id="q-kg">
+      <p class="visually-hidden"><label>Jangan diisi: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field">
+        <label for="q-nama">Nama</label>
+        <input id="q-nama" name="nama" type="text" autocomplete="name" required>
+        <p class="field-error">Isi nama minimal 3 huruf.</p>
+      </div>
+      <div class="field">
+        <label for="q-perusahaan">Perusahaan atau nama proyek <span class="opt">(opsional)</span></label>
+        <input id="q-perusahaan" name="perusahaan" type="text" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="q-wa">Nomor WhatsApp</label>
+        <input id="q-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required>
+        <p class="field-error">Isi nomor WhatsApp 10–14 angka.</p>
+      </div>
+      <div class="field">
+        <label for="q-zona">Area kirim</label>
+        <select id="q-zona" name="area_kirim" required><option value="">Pilih area</option></select>
+        <p class="field-error">Pilih area kirim.</p>
+      </div>
+      <div class="field">
+        <label for="q-alamat">Alamat atau patokan lokasi kirim</label>
+        <textarea id="q-alamat" name="alamat" rows="2" required></textarea>
+        <p class="field-error">Isi alamat atau patokan lokasi.</p>
+      </div>
+      <div class="field">
+        <label for="q-tanggal">Dibutuhkan tanggal</label>
+        <input id="q-tanggal" name="tanggal_butuh" type="date" required>
+        <p class="field-error">Pilih tanggal mulai besok.</p>
+      </div>
+      <div class="field">
+        <label for="q-catatan">Catatan <span class="opt">(opsional)</span></label>
+        <textarea id="q-catatan" name="catatan" rows="2" placeholder="Contoh: perlu potong 6 m, butuh faktur pajak"></textarea>
+      </div>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <button class="btn btn-primary btn-block" type="submit" id="q-submit">Kirim permintaan penawaran</button>
+      <a class="btn btn-wa btn-block" href="#" id="q-wa-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>Kirim lewat WhatsApp</a>
+      <p class="hint">Data hanya dipakai untuk membalas permintaan ini. Lihat <a href="kebijakan-privasi.html">kebijakan privasi</a>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">RUAS <span>Besi &amp; Baja</span></p>
+      <p><span data-config="companyName">PT Ruas Logam Prima (fiktif)</span></p>
+      <p>Gudang: <span data-config="warehouseAddress"></span></p>
+      <p>Jam operasional: <span data-config="officeHours"></span></p>
+    </div>
+    <nav aria-label="Navigasi footer">
+      <ul class="footer-links">
+        <li><a href="katalog.html">Katalog &amp; harga</a></li>
+        <li><a href="kalkulator.html">Kalkulator berat besi</a></li>
+        <li><a href="penawaran.html">Daftar penawaran</a></li>
+        <li><a href="kontak.html">Area kirim &amp; FAQ</a></li>
+        <li><a href="kebijakan-privasi.html">Kebijakan privasi</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p>Telepon / WA: <span data-config="phoneDisplay"></span></p>
+      <p>Email: <span data-config="email"></span></p>
+      <p><a class="link-wa" href="#" data-wa="general" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>Chat sales via WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span data-year>2026</span> RUAS. Website demo portfolio, seluruh data fiktif.</span>
+    <span>Harga contoh belum termasuk PPN 11% dan ongkos kirim.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

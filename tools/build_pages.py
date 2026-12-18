@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""Membuat ulang semua file .html (header, footer, isi halaman) dari satu tempat.
+Data produk, harga, dan area kirim TIDAK di sini, tetapi di assets/js/data.js.
+Cara pakai (dari folder project):  python tools/build_pages.py .
+"""
+import sys, pathlib
+
+OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+ASSET_VERSION = "1"  # naikkan setelah mengubah file di assets/ agar browser memuat versi baru
+SITE = "https://ruas-besi-demo.netlify.app"  # ganti bila memakai domain sendiri
+
+NAV = [
+    ("index.html", "Beranda"),
+    ("katalog.html", "Katalog & Harga"),
+    ("kalkulator.html", "Kalkulator Berat"),
+    ("kontak.html", "Area Kirim & Kontak"),
+]
+
+WA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>'
+LIST_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>'
+
+
+def page(file, title, desc, body, scripts=(), active=None, robots="index,follow"):
+    base = '<base href="/">\n' if file == "404.html" else ""
+    nav = "\n".join(
+        f'        <li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in NAV
+    )
+    js = "\n".join(f'<script src="assets/js/{s}?v={ASSET_VERSION}" defer></script>' for s in ("data.js", "main.js", *scripts))
+    canonical = f"{SITE}/{'' if file == 'index.html' else file.replace('.html', '')}"
+    cart_current = ' aria-current="page"' if active == "penawaran.html" else ""
+    html = f'''<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+{base}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="RUAS Besi &amp; Baja">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE}/assets/img/og-image.png">
+<meta name="theme-color" content="#1d2125">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_VERSION}">
+{js}
+</head>
+<body>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<div class="demo-bar"><div class="wrap"><strong>Website demo portfolio.</strong> Perusahaan, stok, dan harga adalah data fiktif.</div></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="RUAS Besi dan Baja, ke beranda">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M12 10 H52 V17 H35.5 V47 H52 V54 H12 V47 H28.5 V17 H12 Z"/></svg></span>
+      <span class="brand-text"><span class="brand-name">RUAS</span><span class="brand-sub">Besi &amp; Baja &middot; Bekasi</span></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <ul class="nav-list">
+{nav}
+      </ul>
+    </nav>
+    <a class="cart-link" href="penawaran.html"{cart_current}>
+      {LIST_ICON}<span class="cart-label">Daftar<span class="cart-label-long"> Penawaran</span></span><span class="cart-count" data-cart-count hidden>0</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">RUAS <span>Besi &amp; Baja</span></p>
+      <p><span data-config="companyName">PT Ruas Logam Prima (fiktif)</span></p>
+      <p>Gudang: <span data-config="warehouseAddress"></span></p>
+      <p>Jam operasional: <span data-config="officeHours"></span></p>
+    </div>
+    <nav aria-label="Navigasi footer">
+      <ul class="footer-links">
+        <li><a href="katalog.html">Katalog &amp; harga</a></li>
+        <li><a href="kalkulator.html">Kalkulator berat besi</a></li>
+        <li><a href="penawaran.html">Daftar penawaran</a></li>
+        <li><a href="kontak.html">Area kirim &amp; FAQ</a></li>
+        <li><a href="kebijakan-privasi.html">Kebijakan privasi</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p>Telepon / WA: <span data-config="phoneDisplay"></span></p>
+      <p>Email: <span data-config="email"></span></p>
+      <p><a class="link-wa" href="#" data-wa="general" target="_blank" rel="noopener">{WA}Chat sales via WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span data-year>2026</span> RUAS. Website demo portfolio, seluruh data fiktif.</span>
+    <span>Harga contoh belum termasuk PPN 11% dan ongkos kirim.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+'''
+    (OUT / file).write_text(html, encoding="utf-8")
+
+
+# ------------------------------------------------------------------ BERANDA
+home = '''
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Distributor besi &amp; baja konstruksi &middot; Bekasi</p>
+      <h1>Kirim satu daftar kebutuhan besi. <span>Terima satu penawaran lengkap.</span></h1>
+      <p class="lead">Pilih ukuran dari katalog, isi jumlah batang, lalu kirim semuanya sekaligus. Berat dan harga contoh dihitung otomatis, jadi Anda tahu perkiraan tonase sebelum bicara dengan sales.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="katalog.html">Buka katalog &amp; harga</a>
+        <a class="btn btn-ghost" href="kalkulator.html">Hitung berat besi</a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>Produk di katalog</dt><dd data-stat="products">43</dd></div>
+        <div><dt>Kategori</dt><dd data-stat="cats">8</dd></div>
+        <div><dt>Harga contoh per</dt><dd data-config="priceDate">18 Desember 2026</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-sheet" aria-labelledby="sheet-cap">
+      <figcaption id="sheet-cap" class="sheet-head"><span>Contoh pesan yang diterima admin</span><span class="mono">WA</span></figcaption>
+      <pre class="sheet-body" id="sample-message">Halo RUAS, saya minta penawaran harga:
+
+1. Besi beton ulir D13 mm (12 m) — 120 batang ≈ 1,50 ton
+2. Besi beton polos Ø8 mm (12 m) — 200 batang ≈ 948 kg
+3. Wiremesh M8 — 30 lembar ≈ 1,79 ton
+
+Total berat estimasi: 4,24 ton
+Area kirim: Bekasi &amp; Cikarang
+Dibutuhkan tanggal: 23 Des 2026</pre>
+      <p class="sheet-foot">Ukuran, jumlah, berat, dan lokasi kirim lengkap dalam satu pesan. Admin tidak perlu bertanya ulang.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kategori produk</h2>
+      <a class="text-link" href="katalog.html">Lihat semua ukuran &rarr;</a>
+    </div>
+    <ul class="cat-index" id="cat-index"></ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>Cara minta harga</h2>
+    <ol class="steps">
+      <li><span class="step-no">01</span><h3>Pilih ukuran</h3><p>Cari di katalog atau saring per kategori. Setiap ukuran menampilkan panjang, berat per batang, stok, dan harga contoh.</p></li>
+      <li><span class="step-no">02</span><h3>Isi jumlah</h3><p>Masukkan jumlah batang atau lembar. Total berat dan saran armada dihitung otomatis di daftar penawaran.</p></li>
+      <li><span class="step-no">03</span><h3>Kirim sekali</h3><p>Kirim lewat formulir atau WhatsApp. Sales membalas dengan penawaran resmi, termasuk ongkos kirim dan PPN.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Berat sesuai standar, dihitung terbuka</h2>
+      <p>Di lapangan, besi dengan ukuran sama bisa punya berat berbeda. Karena itu setiap ukuran di katalog menampilkan berat teoritis, dan kalkulator menunjukkan rumus yang dipakai. Anda bisa mencocokkan saat barang tiba dengan menimbang beberapa batang.</p>
+      <a class="text-link" href="kalkulator.html">Coba kalkulator berat &rarr;</a>
+    </div>
+    <div class="formula-box">
+      <p class="formula-label">Rumus besi beton per meter</p>
+      <p class="formula mono">berat (kg/m) = &pi;/4 &times; d&sup2; &times; 0,00785</p>
+      <table class="mini-table">
+        <thead><tr><th scope="col">Ukuran</th><th scope="col" class="num">kg/m</th><th scope="col" class="num">kg/batang 12 m</th></tr></thead>
+        <tbody id="rebar-mini"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>Sudah punya daftar dari kontraktor atau RAB?</h2>
+      <p>Kirim fotonya lewat WhatsApp. Sales membantu mencocokkan ukuran dengan stok.</p>
+    </div>
+    <a class="btn btn-wa" href="#" data-wa="general" target="_blank" rel="noopener">''' + WA + '''Kirim via WhatsApp</a>
+  </div>
+</section>
+'''
+page("index.html", "RUAS Besi & Baja | Katalog besi beton, WF, hollow, plat, Bekasi",
+     "Katalog besi konstruksi dengan berat dan harga contoh per batang. Kirim daftar kebutuhan besi sekaligus dan terima satu penawaran lengkap. Website demo portfolio.",
+     home, scripts=("home.js",), active="index.html")
+
+# ------------------------------------------------------------------ KATALOG
+katalog = '''
+<section class="page-head">
+  <div class="wrap">
+    <h1>Katalog &amp; harga contoh</h1>
+    <p class="lead">Harga contoh per <span data-config="priceDate">18 Desember 2026</span>, per batang atau lembar, belum termasuk PPN dan ongkos kirim. Harga final ada di penawaran resmi.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <form class="filters" id="filters" role="search" aria-label="Saring katalog">
+      <div class="field field-search">
+        <label for="f-q">Cari ukuran atau nama</label>
+        <input id="f-q" type="search" placeholder="Contoh: D13, WF 200, 40 x 40" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-stock">Ketersediaan</label>
+        <select id="f-stock">
+          <option value="">Semua</option>
+          <option value="ready">Ready stock saja</option>
+        </select>
+      </div>
+      <fieldset class="chips" id="f-cat">
+        <legend>Kategori</legend>
+      </fieldset>
+    </form>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div id="catalog"></div>
+    <p class="empty" id="empty" hidden>Tidak ada ukuran yang cocok. Coba kata kunci lain, atau <a href="#" data-wa="general" target="_blank" rel="noopener">tanya sales lewat WhatsApp</a>.</p>
+  </div>
+</section>
+<div class="cart-bar" id="cart-bar" hidden>
+  <div class="wrap cart-bar-inner">
+    <span id="cart-bar-text"></span>
+    <a class="btn btn-primary btn-sm" href="penawaran.html">Lihat daftar penawaran</a>
+  </div>
+</div>
+'''
+page("katalog.html", "Katalog & Harga Besi | RUAS Besi & Baja",
+     "Besi beton polos dan ulir, profil WF, UNP, CNP, siku, hollow, pipa, plat, dan wiremesh. Lengkap dengan panjang, berat per batang, stok, dan harga contoh.",
+     katalog, scripts=("katalog.js",), active="katalog.html")
+
+# ------------------------------------------------------------------ KALKULATOR
+kalkulator = '''
+<section class="page-head">
+  <div class="wrap">
+    <h1>Kalkulator berat besi</h1>
+    <p class="lead">Hitung berat teoritis dari ukuran. Berguna untuk memperkirakan tonase, memilih armada, dan mengecek berat saat barang tiba.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap calc-grid">
+    <form class="calc-form" id="calc-form" novalidate>
+      <fieldset class="profile-pick">
+        <legend>Jenis profil</legend>
+        <div class="profile-options" id="profile-options"></div>
+      </fieldset>
+      <div class="calc-fields" id="calc-fields"></div>
+      <div class="field-row">
+        <div class="field">
+          <label for="c-len" id="c-len-label">Panjang per batang (m)</label>
+          <input id="c-len" name="len" type="number" inputmode="decimal" min="0.1" max="24" step="0.1" value="12">
+        </div>
+        <div class="field">
+          <label for="c-qty">Jumlah</label>
+          <input id="c-qty" name="qty" type="number" inputmode="numeric" min="1" max="99999" step="1" value="10">
+        </div>
+      </div>
+    </form>
+    <aside class="calc-result" aria-labelledby="res-title">
+      <h2 id="res-title" class="result-title">Hasil</h2>
+      <div class="result-figure"><span class="mono" id="r-total">-</span><span class="result-unit">total berat</span></div>
+      <dl class="result-list">
+        <div><dt>Berat per meter</dt><dd class="mono" id="r-kgm">-</dd></div>
+        <div><dt id="r-each-label">Berat per batang</dt><dd class="mono" id="r-each">-</dd></div>
+        <div><dt>Saran armada</dt><dd id="r-truck">-</dd></div>
+      </dl>
+      <p class="formula mono" id="r-formula"></p>
+      <p class="field-error" id="calc-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="button" id="calc-add">Tambahkan ke daftar penawaran</button>
+      <p class="hint">Berat teoritis memakai berat jenis baja 7,85 g/cm&sup3;. Siku dan WF dari pabrik sedikit lebih berat karena ada radius di sudut profil. Berat pabrikannya ada di tabel katalog.</p>
+    </aside>
+  </div>
+</section>
+'''
+page("kalkulator.html", "Kalkulator Berat Besi Beton, Hollow, Pipa, Plat | RUAS",
+     "Hitung berat besi beton, hollow, pipa, siku, CNP, dan plat dari ukuran. Rumus ditampilkan terbuka dan hasil bisa langsung ditambahkan ke daftar penawaran.",
+     kalkulator, scripts=("kalkulator.js",), active="kalkulator.html")
+
+# ------------------------------------------------------------------ PENAWARAN
+penawaran = '''
+<section class="page-head">
+  <div class="wrap">
+    <h1>Daftar penawaran</h1>
+    <p class="lead">Periksa jumlah, lalu kirim. Sales membalas dengan penawaran resmi, termasuk ongkos kirim dan PPN, di jam operasional.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap quote-grid">
+    <div class="quote-list">
+      <div id="quote-lines"></div>
+      <div class="quote-empty" id="quote-empty" hidden>
+        <p><strong>Daftar masih kosong.</strong> Tambahkan ukuran dari katalog atau dari kalkulator berat.</p>
+        <div class="actions"><a class="btn btn-primary" href="katalog.html">Buka katalog</a><a class="btn btn-ghost" href="kalkulator.html">Kalkulator berat</a></div>
+      </div>
+      <dl class="quote-totals" id="quote-totals" hidden>
+        <div><dt>Total berat estimasi</dt><dd class="mono" id="t-kg">-</dd></div>
+        <div><dt>Subtotal harga contoh</dt><dd class="mono" id="t-price">-</dd></div>
+        <div><dt>Saran armada</dt><dd id="t-truck">-</dd></div>
+        <div><dt>Ongkos kirim</dt><dd id="t-ship">Pilih area kirim</dd></div>
+      </dl>
+      <button type="button" class="text-button" id="quote-clear" hidden>Kosongkan daftar</button>
+    </div>
+
+    <form class="quote-form" id="quote-form" name="permintaan-penawaran" method="POST" action="terima-kasih.html" data-netlify="true" netlify-honeypot="website" novalidate>
+      <h2>Data pengiriman</h2>
+      <input type="hidden" name="form-name" value="permintaan-penawaran">
+      <input type="hidden" name="daftar_barang" id="q-items">
+      <input type="hidden" name="total_berat" id="q-kg">
+      <p class="visually-hidden"><label>Jangan diisi: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field">
+        <label for="q-nama">Nama</label>
+        <input id="q-nama" name="nama" type="text" autocomplete="name" required>
+        <p class="field-error">Isi nama minimal 3 huruf.</p>
+      </div>
+      <div class="field">
+        <label for="q-perusahaan">Perusahaan atau nama proyek <span class="opt">(opsional)</span></label>
+        <input id="q-perusahaan" name="perusahaan" type="text" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="q-wa">Nomor WhatsApp</label>
+        <input id="q-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required>
+        <p class="field-error">Isi nomor WhatsApp 10–14 angka.</p>
+      </div>
+      <div class="field">
+        <label for="q-zona">Area kirim</label>
+        <select id="q-zona" name="area_kirim" required><option value="">Pilih area</option></select>
+        <p class="field-error">Pilih area kirim.</p>
+      </div>
+      <div class="field">
+        <label for="q-alamat">Alamat atau patokan lokasi kirim</label>
+        <textarea id="q-alamat" name="alamat" rows="2" required></textarea>
+        <p class="field-error">Isi alamat atau patokan lokasi.</p>
+      </div>
+      <div class="field">
+        <label for="q-tanggal">Dibutuhkan tanggal</label>
+        <input id="q-tanggal" name="tanggal_butuh" type="date" required>
+        <p class="field-error">Pilih tanggal mulai besok.</p>
+      </div>
+      <div class="field">
+        <label for="q-catatan">Catatan <span class="opt">(opsional)</span></label>
+        <textarea id="q-catatan" name="catatan" rows="2" placeholder="Contoh: perlu potong 6 m, butuh faktur pajak"></textarea>
+      </div>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <button class="btn btn-primary btn-block" type="submit" id="q-submit">Kirim permintaan penawaran</button>
+      <a class="btn btn-wa btn-block" href="#" id="q-wa-btn" target="_blank" rel="noopener">''' + WA + '''Kirim lewat WhatsApp</a>
+      <p class="hint">Data hanya dipakai untuk membalas permintaan ini. Lihat <a href="kebijakan-privasi.html">kebijakan privasi</a>.</p>
+    </form>
+  </div>
+</section>
+'''
+page("penawaran.html", "Daftar Penawaran | RUAS Besi & Baja",
+     "Kirim daftar kebutuhan besi sekaligus, lengkap dengan total berat estimasi dan area kirim.",
+     penawaran, scripts=("penawaran.js",), active="penawaran.html", robots="noindex,follow")
+
+# ------------------------------------------------------------------ TERIMA KASIH
+thanks = '''
+<section class="page-head page-head-plain">
+  <div class="wrap narrow">
+    <h1>Permintaan terkirim</h1>
+    <p class="lead">Terima kasih. Sales akan membalas lewat WhatsApp pada jam operasional (<span data-config="officeHours">Senin–Sabtu, 08.00–16.00 WIB</span>).</p>
+    <p>Butuh cepat? Lanjutkan percakapan langsung di WhatsApp.</p>
+    <div class="actions"><a class="btn btn-wa" href="#" data-wa="general" target="_blank" rel="noopener">''' + WA + '''Chat sales</a><a class="btn btn-ghost" href="katalog.html">Kembali ke katalog</a></div>
+  </div>
+</section>
+'''
+page("terima-kasih.html", "Permintaan terkirim | RUAS Besi & Baja", "Permintaan penawaran Anda sudah kami terima.", thanks, robots="noindex,follow")
+
+# ------------------------------------------------------------------ KONTAK
+kontak = '''
+<section class="page-head">
+  <div class="wrap">
+    <h1>Area kirim &amp; kontak</h1>
+    <p class="lead">Dikirim dari gudang Bekasi. Ongkos kirim gratis bila total berat mencapai batas di tabel, selain itu dihitung di penawaran.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap split split-top">
+    <div>
+      <h2>Area kirim</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Area</th><th scope="col">Estimasi tiba</th><th scope="col" class="num">Gratis ongkir mulai</th></tr></thead>
+          <tbody id="zone-rows"></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Armada</h3>
+      <ul class="plain-list" id="truck-list"></ul>
+      <p class="hint">Estimasi tiba dihitung dari penawaran disetujui dan pembayaran diterima sebelum pukul 12.00.</p>
+    </div>
+    <div>
+      <h2>Kontak</h2>
+      <dl class="contact-list">
+        <div><dt>WhatsApp sales</dt><dd><a href="#" data-wa="general" target="_blank" rel="noopener" data-config="phoneDisplay">+62</a></dd></div>
+        <div><dt>Email</dt><dd data-config="email"></dd></div>
+        <div><dt>Gudang</dt><dd data-config="warehouseAddress"></dd></div>
+        <div><dt>Jam operasional</dt><dd data-config="officeHours"></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap narrow">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <div class="faq">
+      <details><summary>Apakah harga di website sudah final?</summary><p>Belum. Harga di katalog adalah harga contoh per tanggal yang tertulis, belum termasuk PPN 11% dan ongkos kirim. Harga besi berubah mengikuti pabrik, jadi harga final ada di penawaran resmi yang berlaku 3 hari.</p></details>
+      <details><summary>Apakah berat besi sesuai standar?</summary><p>Katalog menampilkan berat teoritis per batang. Bila Anda ingin memastikan, timbang beberapa batang saat barang tiba dan bandingkan dengan angka di katalog atau kalkulator.</p></details>
+      <details><summary>Bisa beli eceran atau potong ukuran?</summary><p>Bisa. Pembelian minimal 1 batang. Potong ukuran dikenakan biaya potong, tulis kebutuhan Anda di kolom catatan.</p></details>
+      <details><summary>Bagaimana cara bayar?</summary><p>Transfer bank setelah penawaran disetujui. Untuk pelanggan proyek dengan PO, termin pembayaran bisa dibicarakan dengan sales.</p></details>
+      <details><summary>Bisa minta faktur pajak?</summary><p>Bisa. Sertakan NPWP perusahaan saat konfirmasi pesanan.</p></details>
+    </div>
+  </div>
+</section>
+'''
+page("kontak.html", "Area Kirim, Ongkir & Kontak | RUAS Besi & Baja",
+     "Area pengiriman besi dari gudang Bekasi ke Jabodetabek dan Karawang, batas gratis ongkir, armada, kontak sales, dan FAQ.",
+     kontak, scripts=("kontak.js",), active="kontak.html")
+
+# ------------------------------------------------------------------ PRIVASI
+privasi = '''
+<section class="page-head page-head-plain">
+  <div class="wrap narrow prose">
+    <h1>Kebijakan privasi</h1>
+    <p>Halaman ini berlaku untuk website demo RUAS. Karena ini website demo portfolio, data yang Anda kirim hanya diterima oleh pembuat demo dan tidak diteruskan ke pihak lain.</p>
+    <h2>Data yang dikumpulkan</h2>
+    <p>Saat mengirim formulir penawaran: nama, nama perusahaan atau proyek, nomor WhatsApp, area dan alamat kirim, tanggal kebutuhan, catatan, dan daftar barang.</p>
+    <h2>Penggunaan</h2>
+    <p>Data hanya dipakai untuk membalas permintaan penawaran. Data tidak dijual dan tidak dipakai untuk iklan.</p>
+    <h2>Penyimpanan</h2>
+    <p>Formulir disimpan di layanan Netlify Forms. Daftar penawaran Anda sebelum dikirim hanya tersimpan di browser Anda sendiri (localStorage) dan bisa dihapus dengan tombol "Kosongkan daftar".</p>
+    <h2>Menghapus data</h2>
+    <p>Hubungi kami lewat WhatsApp atau email di halaman kontak untuk meminta penghapusan data.</p>
+  </div>
+</section>
+'''
+page("kebijakan-privasi.html", "Kebijakan Privasi | RUAS Besi & Baja", "Kebijakan privasi website demo RUAS.", privasi)
+
+# ------------------------------------------------------------------ 404
+nf = '''
+<section class="page-head page-head-plain">
+  <div class="wrap narrow">
+    <p class="eyebrow mono">404</p>
+    <h1>Halaman tidak ditemukan</h1>
+    <p class="lead">Mungkin tautannya salah ketik atau halamannya sudah dipindah.</p>
+    <div class="actions"><a class="btn btn-primary" href="katalog.html">Buka katalog</a><a class="btn btn-ghost" href="index.html">Ke beranda</a></div>
+  </div>
+</section>
+'''
+page("404.html", "Halaman tidak ditemukan | RUAS", "Halaman tidak ditemukan.", nf, robots="noindex")
+print("OK: halaman dibuat di", OUT.resolve())
