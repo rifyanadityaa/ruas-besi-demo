@@ -134,8 +134,13 @@ p { margin: 0 0 var(--s4); }
 .section-soft, .section-alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s4); margin-bottom: var(--s5); flex-wrap: wrap; }
 .section-head h2 { margin-bottom: 4px; }
-.page-head { background: var(--soft) linear-gradient(90deg, rgba(246,242,238,.97) 40%, rgba(246,242,238,.8)), url("../img/hero-besi-960.jpg") right center / cover; padding: var(--s7) 0 var(--s6); }
-.page-head-plain { padding: var(--s8) 0; background: var(--bg); }
+.page-head { color: #fff; padding: var(--s7) 0 var(--s6); background: linear-gradient(90deg, rgba(16, 21, 38, .95) 0%, rgba(16, 21, 38, .85) 50%, rgba(16, 21, 38, .55) 100%), var(--navy) url("../img/hero-besi-960.jpg") right center / cover; }
+.page-head h1 { color: #fff; }
+.page-head .lead { color: #dfe2ec; }
+.page-head .lead a { color: #ffb397; }
+.page-head-plain { padding: var(--s8) 0; background: var(--bg); color: var(--ink); }
+.page-head-plain h1 { color: var(--ink); }
+.page-head-plain .lead { color: var(--ink-2); }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); align-items: center; }
 .split-top { align-items: start; }
 .sub { margin-top: var(--s6); }
